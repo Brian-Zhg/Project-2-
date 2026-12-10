@@ -11,11 +11,15 @@
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
     <link rel="icon" href="./assets/logo.png?v=2" type="image/png">
-        <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
@@ -23,17 +27,17 @@
 
 <body>
     <div id="container">
-     <div id="navbar">
-       <div id="logo">
-        <img src="assets/logo.png" alt="NY Safe Logo">
-        <h1>NY SAFE</h1>
-         </div>
-     </div>
+        <div id="navbar">
+            <div id="logo">
+                <img src="assets/logo.png" alt="NY Safe Logo">
+                <h1>NY SAFE</h1>
+            </div>
+        </div>
         <div id="map"></div>
         <div id="searchBox">
             <div class="search-field">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
                     <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
                 </svg>
@@ -44,24 +48,24 @@
             <p id="searchStatus" hidden></p>
         </div>
         <div>
-        <button id="stats">View statistics</button>
-        <button id="toggleHeatmap">Hide heatmap</button>
-        <div id="legend"> 
-            <strong>Grade</strong>
-            <span class="legend-hint">Click to show / hide</span>
-            <button class="legend-item" data-color="green" aria-pressed="true">
-                <span class="dot a"></span>A<span class="count" id="count-green"></span>
-            </button>
-            <button class="legend-item" data-color="yellow" aria-pressed="true">
-                <span class="dot b"></span>B<span class="count" id="count-yellow"></span>
-            </button>
-            <button class="legend-item" data-color="red" aria-pressed="true">
-                <span class="dot c"></span>C<span class="count" id="count-red"></span>
-            </button>
-            <button class="legend-item" data-color="grey" aria-pressed="true">
-                <span class="dot p"></span>Pending / other<span class="count" id="count-grey"></span>
-            </button>
-        </div>
+            <button id="stats">View statistics</button>
+            <button id="toggleHeatmap">Hide heatmap</button>
+            <div id="legend">
+                <strong>Grade</strong>
+                <span class="legend-hint">Click to show / hide</span>
+                <button class="legend-item" data-color="green" aria-pressed="true">
+                    <span class="dot a"></span>A<span class="count" id="count-green"></span>
+                </button>
+                <button class="legend-item" data-color="yellow" aria-pressed="true">
+                    <span class="dot b"></span>B<span class="count" id="count-yellow"></span>
+                </button>
+                <button class="legend-item" data-color="red" aria-pressed="true">
+                    <span class="dot c"></span>C<span class="count" id="count-red"></span>
+                </button>
+                <button class="legend-item" data-color="grey" aria-pressed="true">
+                    <span class="dot p"></span>Pending / other<span class="count" id="count-grey"></span>
+                </button>
+            </div>
         </div>
         <div id="info">
             <p id="closeInfo">x</p>
@@ -95,22 +99,22 @@
         </div>
     </div>
     <div id="chartLayout">
-    <div class="multipleSelection">
-        <div class="selectBox" onclick="showCheckboxes()">
-            <div>Select Cuisines </div>
+        <div class="multipleSelection">
+            <div class="selectBox" onclick="showCheckboxes()">
+                <div>Select Cuisines </div>
+            </div>
+
+            <div id="checkBoxes"></div>
         </div>
 
-        <div id="checkBoxes"></div>
+        <div id="chartContainer">
+            <canvas id="myChart"></canvas>
+        </div>
     </div>
-
-    <div id="chartContainer">
-        <canvas id="myChart"></canvas>
-    </div>
-</div>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="script.js"></script>
 </body>
 

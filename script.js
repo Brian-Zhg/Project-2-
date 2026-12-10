@@ -415,7 +415,7 @@ function showCheckboxes() {
         [...cuisines].sort((a, b) => a[0].localeCompare(b[0]))
     );
     document.getElementById("checkBoxes").innerHTML = "";
-        // Select All checkbox
+    // Select All checkbox
     const selectAll = document.createElement("input");
     selectAll.type = "checkbox";
 
@@ -602,14 +602,8 @@ function closePanels() {
 // a heatmap based on restaurant violation counts
 async function createViolationHeatmap() {
 
-    const params = new URLSearchParams({
-        $select: "camis,latitude,longitude,count(*) AS total_violations",
-        $where: "latitude IS NOT NULL AND longitude IS NOT NULL AND violation_code IS NOT NULL",
-        $group: "camis,latitude,longitude",
-        $limit: "1000"
-    });
+    const url = "https://data.cityofnewyork.us/resource/43nn-pn8j.json?$select=camis,dba,boro,building,street,zipcode,latitude,longitude,cuisine_description,grade,grade_date,critical_flag,count(*)%20AS%20total&$where=grade%20IS%20NOT%20NULL%20AND%20violation_code%20IS%20NOT%20NULL&$group=camis,dba,boro,building,street,zipcode,latitude,longitude,cuisine_description,grade,grade_date,critical_flag&$order=camis%20ASC,grade_date%20DESC&$limit=1000"
 
-    const url = "https://data.cityofnewyork.us/resource/43nn-pn8j.json?" + params;
 
     try {
         const response = await fetch(url);
@@ -641,20 +635,20 @@ async function createViolationHeatmap() {
 
         // Add heatmap to Leaflet
         violationHeatmap = L.heatLayer(heatData, {
-        radius: 25,
-        blur: 15,
-        maxZoom: 17,
-        max: 1,
-        gradient: {
-            0.2: "blue",
-            0.4: "lime",
-            0.6: "yellow",
-            1.0: "red"
+            radius: 25,
+            blur: 15,
+            maxZoom: 17,
+            max: 1,
+            gradient: {
+                0.2: "blue",
+                0.4: "lime",
+                0.6: "yellow",
+                1.0: "red"
             }
         });
 
-    // add heatmap to the map initially
-    violationHeatmap.addTo(map);
+        // add heatmap to the map initially
+        violationHeatmap.addTo(map);
 
         console.log("Violation heatmap created!");
 
